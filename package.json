@@ -1,7 +1,6 @@
 {
   "name": "dsh-engineering-team",
   "version": "0.3.0",
-  "private": true,
   "description": "编制制多智能体组织：职位、任务、关系文档、版本协作与轮换",
   "type": "module",
   "main": "lib/index.js",

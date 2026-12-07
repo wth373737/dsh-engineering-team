@@ -11,7 +11,7 @@ Organizes several DSH sessions into an organization with positions, manuals and 
 - Messages between positions are one-way, append-only **relation documents** — one file per direction, hash-chained — and a position can only read the document addressed to it.
 - **Tasks** are separate from messages: state, owner, dependencies, artefact references and acceptance.
 - **Version work**: a task opens a branch and a worktree, and a merge request needs a recorded test verdict plus your approval before the plugin runs `git merge`.
-- **Conventions** are one company-wide document that enters every position's onboarding prompt.
+- **Rules** are layered — the project conventions plus the department rules from the root down to the position — and enter each onboarding prompt; an edit is submitted as a draft and only takes effect after you confirm it in the panel.
 - **Usage** is counted per session and per position — facts only, no price guessing.
 
 ## Requirements
@@ -50,7 +50,7 @@ Settings live under **Settings → 编制系统**: concurrent-session cap, audit
 
 ## Tools
 
-All positions: `team_status`, `team_read`, `team_send`, `team_broadcast`, `team_conventions`, `team_submit`, `team_read_layer`, `team_archive`, `team_hire`, `team_fire`, `team_release`, `team_rotate`, `team_handover`, `team_task_create`, `team_task_update`, `team_task_list`, `team_task_start`, `team_task_commit`, `team_merge_request`, `team_merge_verify`, `team_merge_resolve`.
+All positions: `team_status`, `team_read`, `team_send`, `team_broadcast`, `team_conventions`, `team_rules`, `team_submit`, `team_read_layer`, `team_archive`, `team_hire`, `team_fire`, `team_release`, `team_rotate`, `team_handover`, `team_task_create`, `team_task_update`, `team_task_list`, `team_task_start`, `team_task_commit`, `team_merge_request`, `team_merge_verify`, `team_merge_resolve`.
 
 Leader only: `team_approve`, `team_report`, `team_open`.
 
