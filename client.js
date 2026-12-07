@@ -109,6 +109,7 @@ window.__ModuleLoader__.load({
       const [active, setActive] = React.useState(false)
       const [roles, setRoles] = React.useState([])
       const [approvals, setApprovals] = React.useState([])
+      const [pendingRules, setPendingRules] = React.useState(0)
       const [detail, setDetail] = React.useState(null)
       const [editing, setEditing] = React.useState(false)
       const [draft, setDraft] = React.useState('')
@@ -135,6 +136,7 @@ window.__ModuleLoader__.load({
           setActive(data.active === true)
           setRoles(Array.isArray(data.roles) ? data.roles : [])
           setApprovals(Array.isArray(data.approvals) ? data.approvals : [])
+          setPendingRules(data.active === true ? Number(data.pendingRules ?? 0) : 0)
           setClaimable(data.claimable ?? null)
           if (data.active === true) {
             try {
@@ -397,6 +399,7 @@ window.__ModuleLoader__.load({
             return
           }
           await openRules(edit.target)
+          await load()
           setRules((current) => ({ ...current, note: '已保存（立即生效，下一个上岗的职位就会看到）' }))
         } catch (error) {
           setRules((current) => ({ ...current, note: String(error) }))
@@ -418,6 +421,7 @@ window.__ModuleLoader__.load({
             return
           }
           await openRules()
+          await load()
         } catch (error) {
           setRules((current) => ({ ...current, error: String(error) }))
         }
@@ -1006,7 +1010,18 @@ window.__ModuleLoader__.load({
                   h('button', { type: 'button', onClick: openAudit, style: miniBtn }, '审计'),
                   h('button', { type: 'button', onClick: openTasks, style: miniBtn }, '任务'),
                   h('button', { type: 'button', onClick: openReports, style: miniBtn }, '报告'),
-                  h('button', { type: 'button', onClick: () => openRules(), style: miniBtn }, '规范'),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      onClick: () => openRules(),
+                      style:
+                        pendingRules > 0
+                          ? { ...miniBtn, borderColor: 'rgba(111,146,217,0.7)', background: 'rgba(111,146,217,0.16)' }
+                          : miniBtn,
+                    },
+                    pendingRules > 0 ? `规范 ${pendingRules}` : '规范',
+                  ),
                   merges.length > 0
                     ? h(
                         'button',
