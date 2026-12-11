@@ -1,0 +1,40 @@
+{
+  "name": "dsh-engineering-team",
+  "version": "0.3.0",
+  "description": "编制制多智能体组织：职位、任务、关系文档、版本协作与轮换",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["lib", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "docs", "README.md", "README.en.md", "LICENSE"],
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.1-rc.3 <0.2.2-0 || >=0.2.2-rc.0 <0.3.0-0 || >=0.3.0-0"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.1-rc.3 <0.2.2-0 || >=0.2.2-rc.0 <0.3.0-0 || >=0.3.0-0"
+  },
+  "license": "MIT",
+  "author": "wth373737",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wth373737/dsh-engineering-team.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wth373737/dsh-engineering-team/issues"
+  },
+  "homepage": "https://github.com/wth373737/dsh-engineering-team#readme"
+}
