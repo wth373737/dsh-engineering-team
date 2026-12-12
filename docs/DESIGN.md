@@ -247,6 +247,15 @@ status     active | fired
 - 阶段报告由 `team_report` 落盘到 `.engineering-team/reports/<id>.md`；面板「报告」列出并可直接读（`GET /api/reports`，仅 leader）。
 - 边文档有硬上限：单条 64 KiB、单文件 1 MiB；超限拒绝并提示改用 layer 包。分段策略就是"换通道"，不做自动切分。
 
+### 巡检与工具可见性
+
+- 心跳：每 60 秒 tick 一次；当 leader 会话空闲、存在未完成任务、且有在线下属可作载体时，每 `heartbeat.minutes`（默认 10）推一条巡检并记 `heartbeat` 日志。没有在线载体就跳过，不硬造会话。
+- 工具可见性：顶层会话（用户对话）不是编制成员时，用 `agent.ctx.get('tools').restrict({ deny: [...team_*] })` 隐藏；成员放行。每分钟做一次自愈扫描，不依赖事件时序。
+- 诊断：`GET /dsh-engineering-team/api/tool-debug` 列出所有顶层会话的 ctx 与限制状态；`POST { sessionId, action: "hide"|"show" }` 可对单个会话强制切换。
+- 已知边界：`restrict` 是否改变模型实际看到的工具表，取决于宿主组装时机；执行侧无论如何都会被 `not-activated` 拒绝。
+
 ## 11. 待定
 
-- 并发上限（本机建议 ≤3 个同时在跑的会话轮次）。
+- 心跳的间隔与开关尚未在设置页暴露（目前只能改 settings.json）。
+- `stall`（空闲分钟 / 未完成任务数）已在 `/api/state`，但面板还没展示。
+- `restrict` 对新会话的展示效果尚未真机验证。
